@@ -97,14 +97,14 @@ export function GroverSearch({ numBoxes, targetBox, onReset }: GroverSearchProps
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 mb-8"
+        className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 sm:p-6 md:p-8 border border-white/20 mb-8"
       >
-        <h2 className="text-3xl font-bold mb-4 text-center flex items-center justify-center gap-3">
-          <Zap className="text-yellow-300" />
-          Grover's Algorithm
-          <Zap className="text-yellow-300" />
+        <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 text-center flex items-center justify-center gap-2 sm:gap-3">
+          <Zap className="text-yellow-300" size={24} />
+          <span>Grover's Algorithm</span>
+          <Zap className="text-yellow-300" size={24} />
         </h2>
-        <p className="text-center text-purple-200 mb-6">
+        <p className="text-center text-sm sm:text-base text-purple-200 mb-4 sm:mb-6 px-2">
           Using quantum superposition to search multiple boxes simultaneously
         </p>
 
@@ -118,16 +118,16 @@ export function GroverSearch({ numBoxes, targetBox, onReset }: GroverSearchProps
           </motion.div>
         )}
 
-        <div className="flex justify-center gap-6 mb-8">
-          <div className="bg-purple-900/50 px-6 py-3 rounded-lg">
-            <div className="text-sm text-purple-200">Current Iteration</div>
-            <div className="text-3xl font-bold text-purple-300">
+        <div className="flex justify-center gap-3 sm:gap-6 mb-6 sm:mb-8">
+          <div className="bg-purple-900/50 px-4 sm:px-6 py-2 sm:py-3 rounded-lg">
+            <div className="text-xs sm:text-sm text-purple-200">Current Iteration</div>
+            <div className="text-2xl sm:text-3xl font-bold text-purple-300">
               {currentIteration >= 0 ? currentIteration : '-'}
             </div>
           </div>
-          <div className="bg-pink-900/50 px-6 py-3 rounded-lg">
-            <div className="text-sm text-pink-200">Total Iterations</div>
-            <div className="text-3xl font-bold text-pink-300">
+          <div className="bg-pink-900/50 px-4 sm:px-6 py-2 sm:py-3 rounded-lg">
+            <div className="text-xs sm:text-sm text-pink-200">Total Iterations</div>
+            <div className="text-2xl sm:text-3xl font-bold text-pink-300">
               {groverData?.metadata.optimal_iterations_calculated ?? Math.round((Math.PI / 4) * Math.sqrt(numBoxes))}
             </div>
           </div>
@@ -153,29 +153,30 @@ export function GroverSearch({ numBoxes, targetBox, onReset }: GroverSearchProps
           </motion.div>
         )}
 
-        <div className="flex gap-4 mt-8 justify-center">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 justify-center">
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={startSearch}
             disabled={isSearching || foundBox !== null}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-lg ${
+            className={`flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-base sm:text-lg ${
               isSearching || foundBox !== null
                 ? 'bg-gray-600 cursor-not-allowed'
                 : 'bg-gradient-to-r from-purple-500 to-pink-600 hover:shadow-lg'
             }`}
           >
-            <Play size={20} />
-            {isSearching ? 'Running Quantum Search...' : foundBox !== null ? 'Complete!' : 'Start Quantum Search'}
+            <Play size={18} />
+            <span className="hidden sm:inline">{isSearching ? 'Running Quantum Search...' : foundBox !== null ? 'Complete!' : 'Start Quantum Search'}</span>
+            <span className="sm:hidden">{isSearching ? 'Searching...' : foundBox !== null ? 'Complete!' : 'Start Search'}</span>
           </motion.button>
 
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleReset}
-            className="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 px-6 py-3 rounded-xl font-bold text-lg"
+            className="flex items-center justify-center gap-2 bg-gray-700 hover:bg-gray-600 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-base sm:text-lg"
           >
-            <RotateCcw size={20} />
+            <RotateCcw size={18} />
             Reset
           </motion.button>
         </div>
@@ -184,21 +185,21 @@ export function GroverSearch({ numBoxes, targetBox, onReset }: GroverSearchProps
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mt-8 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 rounded-xl p-6 text-center"
+            className="mt-6 sm:mt-8 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 rounded-xl p-4 sm:p-6 text-center"
           >
-            <h3 className="text-2xl font-bold text-purple-300 mb-2">Quantum Search Complete!</h3>
-            <p className="text-purple-200">
+            <h3 className="text-xl sm:text-2xl font-bold text-purple-300 mb-1 sm:mb-2">Quantum Search Complete!</h3>
+            <p className="text-sm sm:text-base text-purple-200 px-2">
               Found treasure in box #{foundBox} using only{' '}
               <span className="font-bold text-yellow-300">
                 {groverData?.metadata.optimal_iterations_calculated}
               </span>{' '}
               iterations!
             </p>
-            <p className="text-sm text-purple-300 mt-2">
+            <p className="text-xs sm:text-sm text-purple-300 mt-1 sm:mt-2 px-2">
               Classical search would take an average of {numBoxes / 2} checks
             </p>
-            <div className="mt-4 inline-block bg-yellow-500/20 border border-yellow-400 rounded-lg px-4 py-2">
-              <p className="text-yellow-200 font-bold">
+            <div className="mt-3 sm:mt-4 inline-block bg-yellow-500/20 border border-yellow-400 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2">
+              <p className="text-sm sm:text-base text-yellow-200 font-bold">
                 Speedup: ~{(numBoxes / 2 / (groverData?.metadata.optimal_iterations_calculated ?? 1)).toFixed(1)}x faster!
               </p>
             </div>

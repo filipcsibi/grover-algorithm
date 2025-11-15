@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Gift, Sparkles } from 'lucide-react';
+import { Gift, Sparkles, Package } from 'lucide-react';
 
 interface TreasureBoxesProps {
   numBoxes: number;
@@ -11,14 +11,19 @@ interface TreasureBoxesProps {
 
 export function TreasureBoxes({ numBoxes, targetBox, revealed, currentBox, foundBox }: TreasureBoxesProps) {
   const boxes = Array.from({ length: numBoxes }, (_, i) => i);
+  // Responsive columns: 2 on mobile, 4 on tablet, up to 8 on desktop
   const cols = Math.min(numBoxes, 8);
+  const mobileCols = numBoxes >= 4 ? 2 : numBoxes;
+  const tabletCols = numBoxes >= 4 ? 4 : numBoxes;
 
   return (
     <div
-      className="grid gap-4 mx-auto max-w-5xl"
+      className="grid gap-2 sm:gap-3 md:gap-4 mx-auto max-w-5xl px-2"
       style={{
-        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-      }}
+        gridTemplateColumns: `repeat(${mobileCols}, minmax(0, 1fr))`,
+        '--tablet-cols': tabletCols,
+        '--desktop-cols': cols,
+      } as React.CSSProperties & { '--tablet-cols': number; '--desktop-cols': number }}
     >
       {boxes.map((box) => {
         const isTarget = box === targetBox;
@@ -64,11 +69,11 @@ export function TreasureBoxes({ numBoxes, targetBox, revealed, currentBox, found
                   className="flex flex-col items-center"
                   style={{ transform: 'rotateY(180deg)' }}
                 >
-                  <Gift className="w-12 h-12 text-white mb-1" />
-                  <Sparkles className="w-6 h-6 text-yellow-200" />
+                  <Gift className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white mb-1" />
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-yellow-200" />
                 </motion.div>
               ) : (
-                <span className="text-2xl font-bold text-white">{box}</span>
+                <Package className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white" strokeWidth={2.5} />
               )}
             </motion.div>
 
@@ -86,6 +91,18 @@ export function TreasureBoxes({ numBoxes, targetBox, revealed, currentBox, found
           </motion.div>
         );
       })}
+      <style jsx>{`
+        @media (min-width: 640px) {
+          div {
+            grid-template-columns: repeat(var(--tablet-cols), minmax(0, 1fr)) !important;
+          }
+        }
+        @media (min-width: 768px) {
+          div {
+            grid-template-columns: repeat(var(--desktop-cols), minmax(0, 1fr)) !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
