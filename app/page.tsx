@@ -1,65 +1,178 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { TreasureBoxes } from '@/components/TreasureBoxes';
+import { ClassicalSearch } from '@/components/ClassicalSearch';
+import { GroverSearch } from '@/components/GroverSearch';
+import { Sparkles } from 'lucide-react';
 
 export default function Home() {
+  const [numBoxes, setNumBoxes] = useState(8);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [searchMode, setSearchMode] = useState<'classical' | 'grover' | null>(null);
+  const [targetBox, setTargetBox] = useState<number | null>(null);
+
+  const handleStart = () => {
+    const target = Math.floor(Math.random() * numBoxes);
+    setTargetBox(target);
+    setGameStarted(true);
+  };
+
+  const handleReset = () => {
+    setGameStarted(false);
+    setSearchMode(null);
+    setTargetBox(null);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-900 text-white">
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <h1 className="text-5xl font-bold mb-4 flex items-center justify-center gap-3">
+            <Sparkles className="text-yellow-300" size={40} />
+            Grover's Algorithm Visualizer
+            <Sparkles className="text-yellow-300" size={40} />
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl text-purple-200">
+            Discover the power of quantum search algorithms
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </motion.div>
+
+        {!gameStarted ? (
+          /* Setup Screen */
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="max-w-2xl mx-auto bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <h2 className="text-3xl font-bold mb-6 text-center">Choose Number of Treasure Boxes</h2>
+
+            <div className="mb-8">
+              <div className="flex justify-between items-center mb-4">
+                <span className="text-lg">Number of boxes:</span>
+                <span className="text-3xl font-bold text-yellow-300">{numBoxes}</span>
+              </div>
+
+              <input
+                type="range"
+                min="2"
+                max="16"
+                step="2"
+                value={numBoxes}
+                onChange={(e) => setNumBoxes(parseInt(e.target.value))}
+                className="w-full h-3 bg-purple-700/50 rounded-lg appearance-none cursor-pointer slider"
+              />
+
+              <div className="flex justify-between text-sm text-purple-300 mt-2">
+                <span>2</span>
+                <span>4</span>
+                <span>6</span>
+                <span>8</span>
+                <span>10</span>
+                <span>12</span>
+                <span>14</span>
+                <span>16</span>
+              </div>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleStart}
+              className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold text-xl py-4 rounded-xl shadow-lg hover:shadow-xl transition-all"
+            >
+              Start the Hunt!
+            </motion.button>
+          </motion.div>
+        ) : (
+          /* Game Screen */
+          <div className="space-y-8">
+            {!searchMode && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="max-w-4xl mx-auto"
+              >
+                <h2 className="text-3xl font-bold mb-6 text-center">
+                  One of these {numBoxes} boxes contains the treasure!
+                </h2>
+
+                <TreasureBoxes numBoxes={numBoxes} targetBox={targetBox!} revealed={false} />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSearchMode('classical')}
+                    className="bg-gradient-to-r from-blue-500 to-blue-700 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all"
+                  >
+                    <h3 className="text-2xl font-bold mb-2">Classical Search</h3>
+                    <p className="text-blue-100">Check boxes one by one</p>
+                    <p className="text-sm text-blue-200 mt-2">Average: {numBoxes / 2} checks</p>
+                  </motion.button>
+
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSearchMode('grover')}
+                    className="bg-gradient-to-r from-purple-500 to-pink-600 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all"
+                  >
+                    <h3 className="text-2xl font-bold mb-2">Grover's Algorithm</h3>
+                    <p className="text-purple-100">Quantum superposition search</p>
+                    <p className="text-sm text-purple-200 mt-2">
+                      Iterations: {Math.round(Math.PI / 4 * Math.sqrt(numBoxes))}
+                    </p>
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+
+            {searchMode === 'classical' && (
+              <ClassicalSearch
+                numBoxes={numBoxes}
+                targetBox={targetBox!}
+                onReset={handleReset}
+              />
+            )}
+
+            {searchMode === 'grover' && (
+              <GroverSearch
+                numBoxes={numBoxes}
+                targetBox={targetBox!}
+                onReset={handleReset}
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      <style jsx>{`
+        .slider::-webkit-slider-thumb {
+          appearance: none;
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(to right, #fbbf24, #f97316);
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+
+        .slider::-moz-range-thumb {
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(to right, #fbbf24, #f97316);
+          border-radius: 50%;
+          cursor: pointer;
+          border: none;
+          box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+      `}</style>
     </div>
   );
 }
